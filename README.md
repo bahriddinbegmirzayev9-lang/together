@@ -40,7 +40,8 @@ cloudflared tunnel --no-autoupdate --url http://localhost:8790
 **Permanent hosting (Docker):** the `Dockerfile` builds the site and runs one Node process
 (site + API + WebSocket) on port 8080. The runtime image only needs the `ws` package.
 - **Render:** push this folder to a Git repo, then in Render choose New → Blueprint and
-  `render.yaml` is picked up (Starter plan, plus a 10 GB disk for uploaded videos).
+  `render.yaml` is picked up. It uses the free plan, which sleeps after 15 idle minutes
+  (live rooms end, uploaded videos are lost); see the file for the paid, always-on setup.
 - **Any VPS:** `docker build -t together .` and then
   `docker run -p 80:8080 -v together-data:/app/server-data together`, behind HTTPS
   (e.g. Caddy).

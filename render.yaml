@@ -1,14 +1,13 @@
 # Render Blueprint: New + → Blueprint → pick this repo.
+# Free plan: sleeps after 15 min without traffic, which ends live rooms and drops uploaded
+# videos. To keep them, switch to `plan: starter` and add:
+#     disk: { name: uploads, mountPath: /app/server-data, sizeGB: 10 }
 services:
   - type: web
     name: together
     runtime: docker
-    plan: starter # free plans sleep after 15 min idle, which drops live rooms
+    plan: free
     healthCheckPath: /api/info
     envVars:
       - key: TRUST_PROXY
         value: "1"
-    disk:
-      name: uploads
-      mountPath: /app/server-data
-      sizeGB: 10
