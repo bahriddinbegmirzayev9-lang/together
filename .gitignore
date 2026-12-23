@@ -1,0 +1,9 @@
+assets-src/
+node_modules/
+dist/
+server-data/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+.DS_Store

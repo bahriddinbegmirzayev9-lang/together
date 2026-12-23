@@ -1,0 +1,14 @@
+# Render Blueprint: New + → Blueprint → pick this repo.
+services:
+  - type: web
+    name: together
+    runtime: docker
+    plan: starter # free plans sleep after 15 min idle, which drops live rooms
+    healthCheckPath: /api/info
+    envVars:
+      - key: TRUST_PROXY
+        value: "1"
+    disk:
+      name: uploads
+      mountPath: /app/server-data
+      sizeGB: 10
