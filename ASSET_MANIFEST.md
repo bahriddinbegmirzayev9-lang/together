@@ -15,7 +15,7 @@ web-ready files live in `public/`.
 | Street lamp | https://polyhaven.com/a/street_lamp_01 | `public/models/street_lamp_01/` | glTF | 1k | as source | Plaza lamps | None needed |
 | Wooden lantern | https://polyhaven.com/a/wooden_lantern_01 | `public/models/wooden_lantern_01/` | glTF | 1k | as source | Candle lanterns in the snow | None needed |
 | Tree stump | https://polyhaven.com/a/tree_stump_01 | `public/models/tree_stump_01/` | glTF | 1k | as source | Set dressing | None needed |
-| Snow 02 (PBR) | https://polyhaven.com/a/snow_02 | `public/textures/snow_02/` | JPG | 1k diff/nor/rough/disp | — | Ground | Tiled 36×, displacement on a 420² grid |
+| Snow 02 (PBR) | https://polyhaven.com/a/snow_02 | `public/textures/snow_02/` | WebP | 1k diff/nor/rough/disp | — | Ground | Tiled 36×, displacement on a 420² grid |
 | Snow 01 (PBR) | https://polyhaven.com/a/snow_01 | `assets-src/unused-public/textures/snow_01/` (not served) | JPG | 1k | — | Spare | — |
 | Kloppenheim 02 pure sky | https://polyhaven.com/a/kloppenheim_02_puresky | `public/hdr/kloppenheim_02_puresky_2k.hdr` | HDR | 2k | — | Night sky + image-based lighting | — |
 | Winter evening | https://polyhaven.com/a/winter_evening | `assets-src/unused-public/hdr/` (not served) | HDR | 2k | — | Spare | — |
@@ -71,21 +71,21 @@ Made in code: playing cards, rose petals, mirror ball, light beams, confetti, ex
 
 | Asset | Source | Local file (served) | Format | Textures | Use | Notes |
 |---|---|---|---|---|---|---|
-| Velour velvet (PBR) | https://polyhaven.com/a/velour_velvet | `public/textures/velour_velvet/` | JPG | 2k diff/nor/rough/disp | Recliner upholstery, curtains | CC0 |
-| Black walnut veneer 01 (PBR) | https://polyhaven.com/a/black_walnut_veneer_01 | `public/textures/black_walnut_veneer_01/` | JPG | 2k diff/nor/rough/disp | Armrests, acoustic wall slats | CC0 |
-| Carpet012 (PBR) | https://ambientcg.com/view?id=Carpet012 | `public/textures/carpet012/` | JPG | 2k color/normalGL/rough/AO | Floor and risers | CC0 (ambientCG) |
+| Velour velvet (PBR) | https://polyhaven.com/a/velour_velvet | `public/textures/velour_velvet/` | WebP | 2k diff/nor/rough/disp | Recliner upholstery, curtains | CC0 |
+| Black walnut veneer 01 (PBR) | https://polyhaven.com/a/black_walnut_veneer_01 | `public/textures/black_walnut_veneer_01/` | WebP | 2k diff/nor/rough/disp | Armrests, acoustic wall slats | CC0 |
+| Carpet012 (PBR) | https://ambientcg.com/view?id=Carpet012 | `public/textures/carpet012/` | WebP | 2k color/normalGL/rough/AO | Floor and risers | CC0 (ambientCG) |
 | Cinema hall HDRI | https://polyhaven.com/a/cinema_hall | `public/hdr/cinema_hall_2k.hdr` | HDR | 2k | Reflections and soft fill (never shown as background) | CC0 |
 
 The slat walls, sconces and curtain folds are modelled in code;
 all of their surfaces use the scanned materials above. Raw ambientCG downloads (incl. Carpet004/016) are in
 `assets-src/acg/`. When no video is loaded, the screen plays a slow Ken Burns move over
-`public/refs/ref_newyear_village.png`.
+`public/refs/ref_newyear_village.webp`.
 
 ## Art-direction references
 
 | File | Source | Purpose |
 |---|---|---|
-| `public/refs/ref_newyear_village.png` | Generated with ChatGPT (user's account) on 2026-12-19 | Mood reference for New Year; also the default picture on the cinema screen. |
+| `public/refs/ref_newyear_village.webp` | Generated with ChatGPT (user's account) on 2026-12-19 | Mood reference for New Year; also the default picture on the cinema screen. |
 | (not downloaded) private-cinema image | Generated with ChatGPT on 2026-12-19, in the same chat | Art direction for the Cinema scene: wall sconces, velvet, walnut. ChatGPT's image viewer crashed on download, so it was studied on screen only. |
 
 ## Not available as free CC0 assets (still needed)

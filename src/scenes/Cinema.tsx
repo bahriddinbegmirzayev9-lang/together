@@ -42,20 +42,20 @@ function useMaps(paths: Record<string, string>, repeat: [number, number]) {
 }
 
 const VELVET = {
-  map: '/textures/velour_velvet/velour_velvet_diff.jpg',
-  normalMap: '/textures/velour_velvet/velour_velvet_nor.jpg',
-  roughnessMap: '/textures/velour_velvet/velour_velvet_rough.jpg',
+  map: '/textures/velour_velvet/velour_velvet_diff.webp',
+  normalMap: '/textures/velour_velvet/velour_velvet_nor.webp',
+  roughnessMap: '/textures/velour_velvet/velour_velvet_rough.webp',
 }
 const WALNUT = {
-  map: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_diff.jpg',
-  normalMap: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_nor.jpg',
-  roughnessMap: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_rough.jpg',
+  map: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_diff.webp',
+  normalMap: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_nor.webp',
+  roughnessMap: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_rough.webp',
 }
 const CARPET = {
-  map: '/textures/carpet012/carpet012_Color.jpg',
-  normalMap: '/textures/carpet012/carpet012_NormalGL.jpg',
-  roughnessMap: '/textures/carpet012/carpet012_Roughness.jpg',
-  aoMap: '/textures/carpet012/carpet012_AmbientOcclusion.jpg',
+  map: '/textures/carpet012/carpet012_Color.webp',
+  normalMap: '/textures/carpet012/carpet012_NormalGL.webp',
+  roughnessMap: '/textures/carpet012/carpet012_Roughness.webp',
+  aoMap: '/textures/carpet012/carpet012_AmbientOcclusion.webp',
 }
 
 /* ---------------------------------------------------------- Room shell */

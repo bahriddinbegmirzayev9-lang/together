@@ -56,14 +56,14 @@ function Exhibit({ memory, index, active }: { memory: Memory; index: number; act
   const tex = usePhoto(memory.url)
   const set = useStore((s) => s.set)
   const velvet = useTexture({
-    map: '/textures/velour_velvet/velour_velvet_diff.jpg',
-    normalMap: '/textures/velour_velvet/velour_velvet_nor.jpg',
-    roughnessMap: '/textures/velour_velvet/velour_velvet_rough.jpg',
+    map: '/textures/velour_velvet/velour_velvet_diff.webp',
+    normalMap: '/textures/velour_velvet/velour_velvet_nor.webp',
+    roughnessMap: '/textures/velour_velvet/velour_velvet_rough.webp',
   })
   const walnut = useTexture({
-    map: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_diff.jpg',
-    normalMap: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_nor.jpg',
-    roughnessMap: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_rough.jpg',
+    map: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_diff.webp',
+    normalMap: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_nor.webp',
+    roughnessMap: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_rough.webp',
   })
   useMemo(() => {
     for (const [k, t] of [...Object.entries(velvet), ...Object.entries(walnut)]) {
@@ -151,9 +151,9 @@ function Exhibit({ memory, index, active }: { memory: Memory; index: number; act
 
 function Plinth({ position }: { position: [number, number, number] }) {
   const walnut = useTexture({
-    map: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_diff.jpg',
-    normalMap: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_nor.jpg',
-    roughnessMap: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_rough.jpg',
+    map: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_diff.webp',
+    normalMap: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_nor.webp',
+    roughnessMap: '/textures/black_walnut_veneer_01/black_walnut_veneer_01_rough.webp',
   })
   const body = useMemo(() => new RoundedBoxGeometry(0.34, 1, 0.34, 3, 0.008), [])
   return (

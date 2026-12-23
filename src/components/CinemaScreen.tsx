@@ -61,7 +61,7 @@ export function Screen({ SCREEN }: { SCREEN: { w: number; h: number; y: number; 
     [title],
   )
   useEffect(() => {
-    new THREE.TextureLoader().load('/refs/ref_newyear_village.png', (t) => {
+    new THREE.TextureLoader().load('/refs/ref_newyear_village.webp', (t) => {
       t.colorSpace = THREE.SRGBColorSpace
       t.anisotropy = 16
       shader.uniforms.photo.value = t

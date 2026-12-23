@@ -108,10 +108,10 @@ function groundOffset(variant: THREE.Object3D) {
 function SnowGround() {
   const q = useQuality()
   const tex = useTexture({
-    map: '/textures/snow_02/snow_02_diff.jpg',
-    normalMap: '/textures/snow_02/snow_02_nor.jpg',
-    roughnessMap: '/textures/snow_02/snow_02_rough.jpg',
-    displacementMap: '/textures/snow_02/snow_02_disp.jpg',
+    map: '/textures/snow_02/snow_02_diff.webp',
+    normalMap: '/textures/snow_02/snow_02_nor.webp',
+    roughnessMap: '/textures/snow_02/snow_02_rough.webp',
+    displacementMap: '/textures/snow_02/snow_02_disp.webp',
   })
   useMemo(() => {
     Object.entries(tex).forEach(([k, t]) => {
