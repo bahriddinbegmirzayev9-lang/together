@@ -322,6 +322,10 @@ function scatter(count: number, rMin: number, rMax: number, sMin: number, sMax: 
       new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rand() * Math.PI * 2, 0)),
       new THREE.Vector3(s, s * (0.9 + rand() * 0.25), s),
     )
+  }).filter((m) => {
+    // keep the visitor's side of the clearing open: nothing between the camera and the tree
+    const [x, z] = [m.elements[12], m.elements[14]]
+    return !(z > 4 && Math.abs(x) < 15)
   })
 }
 

@@ -24,7 +24,7 @@ export function prefetchScene(r: Route) {
 }
 
 export const MODULES: { id: Exclude<Route, 'home'>; title: string; tagline: string; color: string }[] = [
-  { id: 'couples', title: 'Couples', tagline: 'A moonlit pavilion for two', color: '#ff6f91' },
+  { id: 'couples', title: 'Couples', tagline: 'A candle-lit table for two', color: '#ff6f91' },
   { id: 'cinema', title: 'Cinema', tagline: 'Watch together, side by side', color: '#ffb347' },
   { id: 'newyear', title: 'New Year', tagline: 'Count down under the lights', color: '#8fd3ff' },
   { id: 'games', title: 'Games', tagline: 'Play a round at the table', color: '#7cf2b4' },

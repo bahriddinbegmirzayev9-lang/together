@@ -175,7 +175,7 @@ function HomeHero() {
       <h1>
         Closer, <em>together.</em>
       </h1>
-      <p className="lede">Step through a portal — or pick a space above.</p>
+      <p className="lede">Step into a picture — or pick a space above.</p>
     </div>
   )
 }

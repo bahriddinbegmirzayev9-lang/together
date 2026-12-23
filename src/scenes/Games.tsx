@@ -1,17 +1,23 @@
-import { Lightformer } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import gsap from 'gsap'
 import { easing } from 'maath'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
-import { Dust, Floor, StudioEnv, VolSpot, useShot } from '../components/Atmosphere'
-import { ModelSlot } from '../engine/ModelSlot'
-import { canvasTexture, felt, leather, parquet, plaster, repeatSet, wood } from '../engine/textures'
-import { useQuality, useStore } from '../store'
+import { VolSpot, useShot } from '../components/Atmosphere'
+import { CandleLight, Prop, RealPlace, glowingFlame } from '../components/RealPlace'
+import { canvasTexture } from '../engine/textures'
+import { useStore } from '../store'
 import { useGame, type Symbol } from './gameState'
 
-const TABLE_Y = 0.95
+/*
+ * Games — a photographed billiard hall. The card table, chess set, seating and glassware
+ * are scanned props; the memory-match game is played on the real table top.
+ */
+
+const TABLE_Y = 0.95 // card-local table height; the whole deck is scaled onto the scanned table
+const TABLE_TOP = 0.535
+const S = 0.2
 const CW = 0.62
 const CH = 0.88
 
@@ -201,200 +207,38 @@ function Card({ id, index }: { id: number; index: number }) {
   )
 }
 
-/* --------------------------------------------------------------- Table */
-
-function roundedRect(w: number, h: number, r: number) {
-  const s = new THREE.Shape()
-  s.moveTo(-w / 2 + r, -h / 2)
-  s.lineTo(w / 2 - r, -h / 2)
-  s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r)
-  s.lineTo(w / 2, h / 2 - r)
-  s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2)
-  s.lineTo(-w / 2 + r, h / 2)
-  s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r)
-  s.lineTo(-w / 2, -h / 2 + r)
-  s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2)
-  return s
-}
-
-function Table() {
-  const q = useQuality()
-  const cloth = useMemo(() => repeatSet(felt(q.textureSize, '#0d4a3a'), 3), [q.textureSize])
-  const hide = useMemo(() => repeatSet(leather(q.textureSize, '#2a1410'), 4), [q.textureSize])
-  const walnut = useMemo(() => wood(q.textureSize, '#6a3f22', '#2e180a', 'walnut-table'), [q.textureSize])
-  const { top, rail, apron } = useMemo(() => {
-    const curve = Math.round(24 * q.detail) + 6
-    const top = new THREE.ShapeGeometry(roundedRect(4.2, 3.7, 0.9), curve).rotateX(-Math.PI / 2)
-    const railShape = roundedRect(4.8, 4.3, 1.15)
-    railShape.holes.push(roundedRect(4.2, 3.7, 0.9) as unknown as THREE.Path)
-    const rail = new THREE.ExtrudeGeometry(railShape, {
-      depth: 0.06,
-      bevelEnabled: true,
-      bevelThickness: 0.08,
-      bevelSize: 0.08,
-      bevelSegments: Math.round(8 * q.detail) + 2,
-      curveSegments: curve,
-    }).rotateX(-Math.PI / 2)
-    const apron = new THREE.ExtrudeGeometry(roundedRect(4.7, 4.2, 1.1), { depth: 0.16, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, curveSegments: curve }).rotateX(-Math.PI / 2)
-    return { top, rail, apron }
-  }, [q.detail])
-  const pedestal = useMemo(() => {
-    const pts = [[0.9, 0], [0.9, 0.06], [0.5, 0.12], [0.22, 0.3], [0.18, 0.5], [0.22, 0.7], [0.16, 0.75], [0.16, 0.78], [0.4, 0.8], [0, 0.8]].map(
-      ([x, y]) => new THREE.Vector2(x, y),
-    )
-    return new THREE.LatheGeometry(pts, Math.round(48 * q.detail) + 8)
-  }, [q.detail])
-  return (
-    <ModelSlot name="games.card">
-      <group>
-        <mesh geometry={top} position-y={TABLE_Y} receiveShadow>
-          <meshPhysicalMaterial map={cloth.map} normalMap={cloth.normalMap} roughness={0.95} sheen={0.8} sheenColor="#3fbf8a" />
-        </mesh>
-        <mesh geometry={rail} position-y={TABLE_Y - 0.02} castShadow receiveShadow>
-          <meshPhysicalMaterial map={hide.map} normalMap={hide.normalMap} roughnessMap={hide.roughnessMap} clearcoat={0.4} clearcoatRoughness={0.3} />
-        </mesh>
-        <mesh geometry={apron} position-y={TABLE_Y - 0.2} castShadow receiveShadow>
-          <meshPhysicalMaterial map={walnut.map} normalMap={walnut.normalMap} roughnessMap={walnut.roughnessMap} clearcoat={1} clearcoatRoughness={0.1} />
-        </mesh>
-        <mesh geometry={pedestal} castShadow>
-          <meshPhysicalMaterial map={walnut.map} normalMap={walnut.normalMap} clearcoat={1} clearcoatRoughness={0.1} />
-        </mesh>
-      </group>
-    </ModelSlot>
-  )
-}
-
-function Chips() {
-  const { geo, mats, colors } = useMemo(() => {
-    const geo = new THREE.CylinderGeometry(0.11, 0.11, 0.03, 32)
-    const mats: THREE.Matrix4[] = []
-    const colors: THREE.Color[] = []
-    const stacks: [number, number, number, string][] = [
-      [-1.95, 1.25, 9, '#b3122e'],
-      [-1.7, 1.45, 6, '#0f1f3a'],
-      [1.9, -1.3, 11, '#e8e2d4'],
-      [1.65, -1.5, 5, '#b3122e'],
-    ]
-    for (const [x, z, n, c] of stacks)
-      for (let i = 0; i < n; i++) {
-        mats.push(new THREE.Matrix4().makeTranslation(x + (Math.random() - 0.5) * 0.01, TABLE_Y + 0.016 + i * 0.031, z + (Math.random() - 0.5) * 0.01))
-        colors.push(new THREE.Color(c))
-      }
-    return { geo, mats, colors }
-  }, [])
-  return (
-    <instancedMesh
-      ref={(m) => {
-        if (!m) return
-        mats.forEach((mm, i) => {
-          m.setMatrixAt(i, mm)
-          m.setColorAt(i, colors[i])
-        })
-        m.instanceMatrix.needsUpdate = true
-        m.computeBoundingSphere()
-      }}
-      args={[geo, undefined, mats.length]}
-      castShadow
-      receiveShadow
-    >
-      <meshPhysicalMaterial roughness={0.35} clearcoat={0.8} />
-    </instancedMesh>
-  )
-}
-
-function Glass({ position }: { position: [number, number, number] }) {
-  const q = useQuality()
-  const geo = useMemo(() => {
-    const pts: THREE.Vector2[] = []
-    pts.push(new THREE.Vector2(0.001, 0), new THREE.Vector2(0.11, 0), new THREE.Vector2(0.11, 0.008), new THREE.Vector2(0.015, 0.02))
-    pts.push(new THREE.Vector2(0.01, 0.16), new THREE.Vector2(0.02, 0.18))
-    for (let i = 0; i <= 16; i++) {
-      const t = i / 16
-      pts.push(new THREE.Vector2(0.02 + Math.sin(t * Math.PI * 0.6) * 0.085, 0.18 + t * 0.2))
-    }
-    pts.push(new THREE.Vector2(0.078, 0.385))
-    return new THREE.LatheGeometry(pts, Math.round(48 * q.detail) + 8)
-  }, [q.detail])
-  return (
-    <group position={position}>
-      <mesh geometry={geo} castShadow>
-        <meshPhysicalMaterial color="#ffffff" transmission={1} thickness={0.02} roughness={0.02} ior={1.5} side={THREE.DoubleSide} transparent />
-      </mesh>
-      <mesh position-y={0.24}>
-        <cylinderGeometry args={[0.072, 0.03, 0.08, 32]} />
-        <meshPhysicalMaterial color="#6a0d1f" transmission={0.6} thickness={0.1} roughness={0.05} attenuationColor="#5a0010" attenuationDistance={0.05} />
-      </mesh>
-    </group>
-  )
-}
-
-function Pendant() {
-  const shade = useMemo(() => {
-    const pts: THREE.Vector2[] = []
-    for (let i = 0; i <= 24; i++) {
-      const t = i / 24
-      pts.push(new THREE.Vector2(0.08 + Math.pow(t, 1.8) * 0.62, 0.5 - t * 0.5))
-    }
-    return new THREE.LatheGeometry(pts, 64)
-  }, [])
-  return (
-    <group position={[0, 3.3, 0]}>
-      <mesh position-y={1.5}>
-        <cylinderGeometry args={[0.008, 0.008, 3]} />
-        <meshStandardMaterial color="#111" />
-      </mesh>
-      <mesh geometry={shade} castShadow>
-        <meshPhysicalMaterial color="#b88a3e" metalness={1} roughness={0.25} side={THREE.DoubleSide} clearcoat={0.5} />
-      </mesh>
-      <mesh position-y={0.05}>
-        <sphereGeometry args={[0.07, 24, 16]} />
-        <meshStandardMaterial color="#000" emissive="#ffe0b0" emissiveIntensity={12} toneMapped={false} />
-      </mesh>
-    </group>
-  )
-}
-
 /* ----------------------------------------------------------------- Scene */
 
 export default function Games() {
-  const q = useQuality()
   useShot({
-    position: [0, 4.1, 4.4],
-    target: [0, TABLE_Y, 0.2],
-    from: { position: [3, 7, 9], target: [0, 1, 0] },
-    duration: 3,
-    fov: 40,
-    parallax: 0.6,
-    focus: 5.2,
+    position: [-0.05, 1.38, 1.72],
+    target: [0, 0.66, -0.2],
+    from: { position: [1.8, 1.9, 3.4], target: [0, 0.9, -1] },
+    duration: 3.2,
+    fov: 42,
+    parallax: 0.22,
+    focus: 1.8,
   })
   const cards = useGame((s) => s.cards)
-  const floor = useMemo(() => repeatSet(parquet(q.textureSize), 6), [q.textureSize])
-  const walls = useMemo(() => repeatSet(plaster(q.textureSize, '#1e2a26', 'lounge'), 3), [q.textureSize])
   return (
     <>
-      <color attach="background" args={['#050706']} />
-      <fog attach="fog" args={['#050706', 8, 22]} />
-      <StudioEnv route="games">
-        <Lightformer form="circle" intensity={4} color="#ffe0b0" position={[0, 3, 0]} scale={2} rotation-x={Math.PI / 2} />
-        <Lightformer form="rect" intensity={0.6} color="#7cf2b4" position={[-5, 2, 0]} scale={[3, 4, 1]} rotation-y={Math.PI / 2} />
-        <Lightformer form="rect" intensity={0.8} color="#ffb070" position={[5, 2, 3]} scale={[3, 4, 1]} rotation-y={-Math.PI / 2} />
-      </StudioEnv>
-      <ambientLight intensity={0.05} />
-      <VolSpot position={[0, 3.25, 0]} target={[0, 0, 0]} color="#ffe2b8" intensity={45} angle={0.75} penumbra={0.5} distance={7} castShadow opacity={0.12} radiusTop={0.1} />
-      <Pendant />
-      <Table />
-      {cards.map((c, i) => (
-        <Card key={c.id} id={c.id} index={i} />
-      ))}
-      <Chips />
-      <Glass position={[-1.85, TABLE_Y, -1.35]} />
-      <Glass position={[1.9, TABLE_Y, 1.2]} />
-      <mesh position={[0, 3, -7]} receiveShadow>
-        <planeGeometry args={[24, 8]} />
-        <meshStandardMaterial map={walls.map} normalMap={walls.normalMap} roughnessMap={walls.roughnessMap} />
-      </mesh>
-      <Floor size={[30, 30]} set={floor} mirror={0.25} roughness={0.5} blur={[300, 100]} />
-      <Dust count={250} box={[3, 3.2, 3]} color="#ffe2b8" size={0.04} speed={0.3} />
+      <RealPlace name="billiard_hall" face={0.62} height={1.5} radius={9} tint="#e2d5c6" light={0.75} shadow={0.6} />
+      <VolSpot position={[0, 2.7, 0.1]} target={[0, 0.5, 0]} color="#ffe0b4" intensity={13} angle={0.62} penumbra={0.8} distance={4} castShadow opacity={0.05} radiusTop={0.12} />
+      <Prop name="gothic_coffee_table" />
+      <group position={[-0.27, TABLE_TOP - TABLE_Y * S, 0.1]} scale={S}>
+        {cards.map((c, i) => (
+          <Card key={c.id} id={c.id} index={i} />
+        ))}
+      </group>
+      <Prop name="chess_set" position={[0.4, TABLE_TOP, -0.02]} rotation-y={0.12} scale={0.82} />
+      <Prop name="brass_goblets" node="brass_goblet_01" center position={[0.5, TABLE_TOP, -0.46]} scale={0.7} />
+      <Prop name="brass_goblets" node="brass_goblet_02" center position={[-0.56, TABLE_TOP, -0.5]} scale={0.7} />
+      <Prop name="wine_bottles_01" node="wine_bottles_01_bordeaux" center position={[0.3, TABLE_TOP, -0.52]} />
+      <Prop name="brass_candleholders" node="brass_candleholder_02" center position={[-0.2, TABLE_TOP, -0.54]} adjust={glowingFlame} />
+      <CandleLight position={[-0.2, TABLE_TOP + 0.46, -0.5]} intensity={0.35} distance={2.5} />
+      <Prop name="sofa_02" position={[0, 0, -1.65]} />
+      <Prop name="GreenChair_01" position={[-1.55, 0, -0.3]} rotation-y={1.25} />
+      <Prop name="GreenChair_01" position={[1.55, 0, -0.35]} rotation-y={-1.3} />
     </>
   )
 }

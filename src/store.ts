@@ -100,7 +100,7 @@ export const useStore = create<State>((set, get) => ({
   fps: 60,
   settingsOpen: false,
 
-  couplesTheme: 'rose',
+  couplesTheme: 'golden',
   partyTheme: 'neon',
   partyBeams: true,
   confetti: 0,

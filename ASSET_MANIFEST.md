@@ -24,6 +24,49 @@ web-ready files live in `public/`.
 Ornaments, fairy lights, falling snow and fireworks are generated in code; ornaments and lights are placed
 by sampling the real needle geometry of the scanned trees, so they hang on actual branches.
 
+## Home, Couples, Games, Memory Box, Party Rooms
+
+All CC0 from Poly Haven, downloaded 2026-12-23. Props keep their full scanned geometry (meshopt + WebP, 2K textures).
+
+### Scanned props (`public/models/props/`)
+
+| Asset | Source | Size | Used in |
+|---|---|---|---|
+| ArmChair_01 | https://polyhaven.com/a/ArmChair_01 | 1.7 MB | Couples |
+| GreenChair_01 | https://polyhaven.com/a/GreenChair_01 | 1.1 MB | Games |
+| boombox | https://polyhaven.com/a/boombox | 1.1 MB | Party |
+| brass_candleholders | https://polyhaven.com/a/brass_candleholders | 5.6 MB | Home, Couples, Games |
+| brass_goblets | https://polyhaven.com/a/brass_goblets | 2.1 MB | Couples, Games, Party |
+| chess_set | https://polyhaven.com/a/chess_set | 2.2 MB | Games |
+| fancy_picture_frame_01 | https://polyhaven.com/a/fancy_picture_frame_01 | 1.2 MB | Home, Memory Box |
+| fancy_picture_frame_02 | https://polyhaven.com/a/fancy_picture_frame_02 | 1.9 MB | Memory Box |
+| gothic_coffee_table | https://polyhaven.com/a/gothic_coffee_table | 1.3 MB | Games |
+| marble_bust_01 | https://polyhaven.com/a/marble_bust_01 | 0.8 MB | Memory Box |
+| modern_coffee_table_01 | https://polyhaven.com/a/modern_coffee_table_01 | 0.6 MB | Party |
+| potted_plant_01 | https://polyhaven.com/a/potted_plant_01 | 3.0 MB | Couples |
+| potted_plant_02 | https://polyhaven.com/a/potted_plant_02 | 1.9 MB | Party |
+| round_wooden_table_01 | https://polyhaven.com/a/round_wooden_table_01 | 0.4 MB | Couples |
+| sofa_02 | https://polyhaven.com/a/sofa_02 | 0.4 MB | Games, Party |
+| wine_bottles_01 | https://polyhaven.com/a/wine_bottles_01 | 2.3 MB | Couples, Games, Party |
+
+### Photographed locations (`public/places/*_{8k,4k}.webp`, lighting in `public/hdr/*_1k.hdr`)
+
+The 360° photo is projected onto a flat floor; 8K on Ultra/High, 4K on Balanced/Performance.
+
+| Location | Source | Used in |
+|---|---|---|
+| old_hall | https://polyhaven.com/a/old_hall | Home |
+| venice_sunset | https://polyhaven.com/a/venice_sunset | Couples (Golden hour) |
+| the_sky_is_on_fire | https://polyhaven.com/a/the_sky_is_on_fire | Couples (Rose dusk) |
+| lakeside_night | https://polyhaven.com/a/lakeside_night | Couples (Moonlit) |
+| billiard_hall | https://polyhaven.com/a/billiard_hall | Games |
+| ballroom | https://polyhaven.com/a/ballroom | Memory Box |
+| dancing_hall | https://polyhaven.com/a/dancing_hall | Party Rooms |
+
+`public/memories/` holds sample photos cropped from Poly Haven panoramas (also symmetrical_garden_02, snowy_forest_path_01, kiara_1_dawn, lilienstein). `public/previews/` holds screenshots of the finished scenes, shown in the hall's frames.
+
+Made in code: playing cards, rose petals, mirror ball, light beams, confetti, exhibition panels and plinth (surfaces use the scanned velvet and walnut).
+
 ## Cinema scene
 
 | Asset | Source | Local file (served) | Format | Textures | Use | Notes |
@@ -33,7 +76,7 @@ by sampling the real needle geometry of the scanned trees, so they hang on actua
 | Carpet012 (PBR) | https://ambientcg.com/view?id=Carpet012 | `public/textures/carpet012/` | JPG | 2k color/normalGL/rough/AO | Floor and risers | CC0 (ambientCG) |
 | Cinema hall HDRI | https://polyhaven.com/a/cinema_hall | `public/hdr/cinema_hall_2k.hdr` | HDR | 2k | Reflections and soft fill (never shown as background) | CC0 |
 
-The recliners, slat walls, sconces and curtain folds are modelled in code (no free scanned recliner exists);
+The slat walls, sconces and curtain folds are modelled in code;
 all of their surfaces use the scanned materials above. Raw ambientCG downloads (incl. Carpet004/016) are in
 `assets-src/acg/`. When no video is loaded, the screen plays a slow Ken Burns move over
 `public/refs/ref_newyear_village.png`.

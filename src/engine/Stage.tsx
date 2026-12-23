@@ -1,10 +1,10 @@
 import { PerformanceMonitor } from '@react-three/drei'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useQuality, useStore, useTier } from '../store'
 import { CameraRig } from './CameraRig'
-import { Effects } from './Effects'
+import { Effects, PHOTO } from './Effects'
 import { SCENES } from './scenes'
 
 function Ready() {
@@ -27,6 +27,16 @@ function SceneSwitch() {
       <Ready key={'r' + route} />
     </Suspense>
   )
+}
+
+/** Without the composer (Performance tier) the renderer does the tone mapping itself. */
+function PlainToneMapping() {
+  const gl = useThree((s) => s.gl)
+  const route = useStore((s) => s.route)
+  useEffect(() => {
+    gl.toneMapping = PHOTO.has(route) ? THREE.NeutralToneMapping : THREE.AgXToneMapping
+  }, [gl, route])
+  return null
 }
 
 function FpsProbe() {
@@ -80,7 +90,7 @@ export function Stage() {
       />
       <CameraRig />
       <SceneSwitch />
-      <Effects />
+      {composer ? <Effects /> : <PlainToneMapping />}
       <FpsProbe />
     </Canvas>
   )

@@ -14,6 +14,9 @@ const FX: Record<Route, { bloom: number; threshold: number; ao: number; aoIntens
   party: { bloom: 1.6, threshold: 0.7, ao: 1, aoIntensity: 1.8, vignette: 0.6, range: 7 },
 }
 
+/** Scenes set in photographed locations: the neutral curve keeps the photo's own colours. */
+export const PHOTO = new Set<Route>(['home', 'couples', 'games', 'memory', 'party'])
+
 export function Effects() {
   const q = useQuality()
   const tier = useTier()
@@ -30,9 +33,9 @@ export function Effects() {
     effects.push(<DepthOfField key="dof" worldFocusDistance={focus} worldFocusRange={fx.range} bokehScale={3} />)
   if (q.bloom)
     effects.push(<Bloom key="bloom" mipmapBlur intensity={fx.bloom} luminanceThreshold={fx.threshold} luminanceSmoothing={0.25} radius={0.75} />)
-  effects.push(<ToneMapping key="tm" mode={ToneMappingMode.AGX} />)
+  effects.push(<ToneMapping key="tm" mode={PHOTO.has(route) ? ToneMappingMode.NEUTRAL : ToneMappingMode.AGX} />)
   effects.push(<Vignette key="vig" offset={0.28} darkness={fx.vignette} />)
-  if (q.filmGrain) effects.push(<Noise key="grain" premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.35} />)
+  if (q.filmGrain && !PHOTO.has(route)) effects.push(<Noise key="grain" premultiply blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.35} />)
   if (q.antialias === 'smaa') effects.push(<SMAA key="smaa" />)
 
   return (
